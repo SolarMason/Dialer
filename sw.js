@@ -1,12 +1,11 @@
 /* NEPA-PRO Dialer — Service Worker
    Cache-first for app shell, network-first with cache fallback for other GETs.
 */
-const VERSION = 'nepa-dialer-v1.0.0';
+const VERSION = 'nepa-dialer-v1.1.0';  // 1.1: lead lists encrypted (leads.vault.json)
 const CORE = [
   './',
   './index.html',
   './app.js',
-  './leads-pizza.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -48,6 +47,13 @@ self.addEventListener('fetch', e=>{
 
   // Don't cache cross-origin (e.g., QR API) — let network handle
   if (url.origin !== self.location.origin) return;
+
+  // Lead lists change on every sync: network first, saved copy only when offline
+  if (/leads-manifest\.json$|leads\.vault\.json$/.test(url.pathname)) {
+    e.respondWith(fetch(req).then(res=>{ if (res && res.status === 200) { const c2 = res.clone(); caches.open(VERSION).then(c=> c.put(req, c2)); } return res; })
+      .catch(()=> caches.match(req)));
+    return;
+  }
 
   // Cache-first for core assets and same-origin static
   e.respondWith(

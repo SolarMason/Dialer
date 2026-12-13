@@ -1,5 +1,5 @@
 {
-  "_comment": "Maps Google Sheet tabs (by gid) to dialer categories. To add a new category, append a new entry. The sync script auto-generates leads-{category}.js files and updates leads-manifest.json.",
+  "_comment": "The real sheet id lives in _private/sheets-config.json on the server (not published). Maps Google Sheet tabs (by gid) to dialer categories. To add a new category, append a new entry. The sync script auto-generates leads-{category}.js files and updates leads-manifest.json.",
   "spreadsheetId": "",
   "tabs": [
     {
@@ -9,8 +9,18 @@
     }
   ],
   "_categories_available": [
-    "pizza", "nail-salons", "hair", "barber", "lashes",
-    "roofers", "plumbers", "hvac", "electricians", "handyman",
-    "pet-services", "home-services", "food-makers"
+    "pizza",
+    "nail-salons",
+    "hair",
+    "barber",
+    "lashes",
+    "roofers",
+    "plumbers",
+    "hvac",
+    "electricians",
+    "handyman",
+    "pet-services",
+    "home-services",
+    "food-makers"
   ]
 }

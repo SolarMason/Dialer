@@ -1,71 +1,58 @@
 {
-  "lastUpdated": "2026-05-08T14:55:31Z",
-  "source": "https://docs.google.com/spreadsheets/d//edit",
+  "lastUpdated": "2026-12-13T17:41:50Z",
+  "vault": "leads.vault.json",
   "categories": [
     {
       "id": "pizza",
-      "count": 246,
-      "file": "leads-pizza.js"
+      "count": 246
     },
     {
       "id": "nail-salons",
-      "count": 2924,
-      "file": "leads-nail-salons.js"
+      "count": 2924
     },
     {
       "id": "hair",
-      "count": 3064,
-      "file": "leads-hair.js"
+      "count": 3064
     },
     {
       "id": "barber",
-      "count": 2914,
-      "file": "leads-barber.js"
+      "count": 2914
     },
     {
       "id": "roofers",
-      "count": 187,
-      "file": "leads-roofers.js"
+      "count": 187
     },
     {
       "id": "plumbers",
-      "count": 3151,
-      "file": "leads-plumbers.js"
+      "count": 3151
     },
     {
       "id": "hvac",
-      "count": 1138,
-      "file": "leads-hvac.js"
+      "count": 1138
     },
     {
       "id": "electricians",
-      "count": 3098,
-      "file": "leads-electricians.js"
+      "count": 3098
     },
     {
       "id": "handyman",
-      "count": 1898,
-      "file": "leads-handyman.js"
+      "count": 1898
     },
     {
       "id": "painters",
-      "count": 628,
-      "file": "leads-painters.js"
+      "count": 628
     },
     {
       "id": "deck-builders",
-      "count": 1561,
-      "file": "leads-deck-builders.js"
+      "count": 1561
     },
     {
       "id": "welders",
-      "count": 1545,
-      "file": "leads-welders.js"
+      "count": 1545
     },
     {
       "id": "cnc-shops",
-      "count": 43,
-      "file": "leads-cnc-shops.js"
+      "count": 43
     }
   ]
 }

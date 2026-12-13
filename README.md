@@ -32,7 +32,7 @@ The dialer is wired to a Google Sheets workbook. Each **tab** in that workbook b
 ```
 Google Sheet  →  GitHub Action (daily at 7AM EST)  →  sync-from-sheets.py
                  ↓
-                 Generates leads-{category}.js + updates leads-manifest.json
+                 Generates _private/leads-{category}.js, then seals them into leads.vault.json (encrypted) + leads-manifest.json
                  ↓
                  Commits to main → GitHub Pages redeploys → Dialer shows new data
 ```
@@ -162,15 +162,15 @@ Service worker registers and works offline after the first load.
 .
 ├── index.html                  # Shell + CSS + markup
 ├── app.js                      # All app logic
-├── leads-manifest.json         # Lists which leads-*.js to load (auto-generated)
-├── leads-pizza.js              # 246 NEPA pizza leads
-├── leads-nail-salons.js        # (created on next sync)
+├── leads-manifest.json         # Lead list names + counts (auto-generated, no sheet link)
+├── leads.vault.json            # All lead lists, AES-256 encrypted; the page asks for the passphrase
+├── _private/                   # Plain lead files + real sheet id: on the server only, never committed
 ├── ...                         # one per active category
 ├── manifest.json               # PWA manifest
 ├── sw.js                       # Service worker
 ├── sheets-config.json          # Sheet ID + tab→category mapping
 ├── scripts/
-│   └── sync-from-sheets.py     # Pulls Sheets, generates leads-*.js + manifest
+│   └── sync-from-sheets.py     # Pulls Sheets, writes _private/leads-*.js, runs seal-leads.py
 ├── .github/workflows/
 │   ├── deploy.yml              # Pushes to GitHub Pages on main commits
 │   └── sync-sheets.yml         # Daily 7 AM EST sync from Google Sheets

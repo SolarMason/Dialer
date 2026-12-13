@@ -37,7 +37,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONFIG = ROOT / "sheets-config.json"
+PRIV = ROOT / "_private"  # plain lead files + real sheet id live here, never committed (see .gitignore)
+CONFIG = PRIV / "sheets-config.json" if (PRIV / "sheets-config.json").exists() else ROOT / "sheets-config.json"
 MANIFEST = ROOT / "leads-manifest.json"
 
 # ----- Helpers -----------------------------------------------------------
@@ -360,7 +361,7 @@ def main() -> int:
     manifest_categories: list[dict] = []
 
     # Always preserve already-existing pizza data (it's the embedded sample)
-    pizza_file = ROOT / "leads-pizza.js"
+    pizza_file = PRIV / "leads-pizza.js"
     if pizza_file.exists() and not any(t["category"] == "pizza" for t in tabs):
         # Count rows in existing leads-pizza.js
         try:
@@ -397,7 +398,8 @@ def main() -> int:
         if not leads:
             continue
 
-        out = ROOT / f"leads-{cat}.js"
+        PRIV.mkdir(exist_ok=True)
+        out = PRIV / f"leads-{cat}.js"
         if args.dry_run:
             print(f"  (dry-run) would write {out.name}")
         else:
@@ -419,7 +421,9 @@ def main() -> int:
         print(json.dumps({"categories": manifest_categories}, indent=2))
         return 0
 
-    write_manifest(manifest_categories, spreadsheet_url, MANIFEST)
+    # public site only gets the encrypted bundle + a manifest without the sheet link
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "seal-leads.py")], check=True)
     print(f"\n✓ manifest updated → {MANIFEST.name}")
     print(f"  categories: {[c['id']+'='+str(c['count']) for c in manifest_categories]}")
     return 0
